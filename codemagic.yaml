@@ -37,7 +37,7 @@ workflows:
           fi
           test -f "$XCODE_PROJECT/project.pbxproj"
           test -f "$XCODE_PROJECT/xcshareddata/xcschemes/$XCODE_SCHEME.xcscheme"
-          test -f "$XCODE_PROJECT/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          test -f "LaunchOnly/LaunchOnlyApp.swift"
           grep -Fx "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID" Config/Tricko.xcconfig
 
       - name: Set up App Store signing
@@ -80,7 +80,6 @@ workflows:
             --project "$XCODE_PROJECT" \
             --scheme "$XCODE_SCHEME" \
             --config Release \
-            --archive-flags=-onlyUsePackageVersionsFromResolvedFile \
             --archive-xcargs "CURRENT_PROJECT_VERSION=$next_build_number"
 
           packages=(build/ios/ipa/*.ipa)
